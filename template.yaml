@@ -1,0 +1,118 @@
+# Ruby Content - Content Discovery and Video Production
+name: ruby-content
+display_name: "Ruby Content"
+version: "1.0"
+author: "Ability AI"
+updated: "2025-12-13"
+tagline: "Content discovery, classification, and video production"
+
+description: |
+  Ruby Content handles content discovery, classification, and video production for the
+  Ruby multi-agent content system. It scans for new content, classifies by hook type and
+  pillar, generates AI avatar videos via HeyGen, and manages the production pipeline.
+
+resources:
+  cpu: "2"
+  memory: "4g"
+
+# Shared folder configuration - consumes from orchestrator
+shared_folders:
+  expose: false
+  consume: true
+
+# Sub-agents
+sub_agents:
+  - name: content-classifier
+    description: "Tags and categorizes content by hook type (3S+2F) and pillar"
+  - name: content-strategist
+    description: "Weekly content planning and gap identification"
+  - name: video-generator
+    description: "HeyGen + Creatomate video production pipeline"
+
+# Slash commands
+commands:
+  - name: scan-content
+    description: "Discover new content from source folders"
+  - name: create-video
+    description: "Generate AI avatar video from script"
+  - name: classify-content
+    description: "Classify a single content item"
+  - name: daily-routine
+    description: "Daily content scan and inventory update"
+
+# MCP Servers
+mcp_servers:
+  - name: heygen
+    description: "AI avatar video generation"
+  - name: cloudinary-asset-mgmt
+    description: "Media asset management and transformations"
+  - name: aistudio
+    description: "Gemini AI capabilities for thumbnails and content"
+  - name: video-audio-mcp
+    description: "Video and audio processing utilities"
+
+# Capabilities
+capabilities:
+  - content_discovery
+  - content_classification
+  - ai_video_generation
+  - thumbnail_generation
+  - video_transformation
+
+# Credentials schema
+credentials:
+  mcp_servers:
+    heygen:
+      env_vars:
+        - HEYGEN_API_KEY
+    cloudinary-asset-mgmt:
+      env_vars:
+        - CLOUDINARY_API_KEY
+        - CLOUDINARY_API_SECRET
+        - CLOUDINARY_CLOUD_NAME
+    aistudio:
+      env_vars:
+        - GEMINI_API_KEY
+    video-audio-mcp:
+      env_vars: []
+
+  env_file:
+    - CREATOMATE_API_KEY
+    - GOFILE_API_TOKEN
+    - VEO3_PROJECT_ID
+    - VEO3_LOCATION
+
+# Custom metrics
+metrics:
+  - name: content_scanned
+    type: counter
+    label: "Scanned"
+    description: "Content items discovered"
+    icon: "magnifying-glass"
+
+  - name: videos_generated
+    type: counter
+    label: "Videos"
+    description: "AI videos generated"
+    icon: "video-camera"
+
+  - name: content_inventory
+    type: gauge
+    label: "Inventory"
+    description: "Available content items"
+    icon: "archive-box"
+
+  - name: agent_status
+    type: status
+    label: "Status"
+    description: "Content agent health"
+    values:
+      - value: "active"
+        color: "green"
+        label: "Active"
+      - value: "idle"
+        color: "gray"
+        label: "Idle"
+      - value: "generating"
+        color: "blue"
+        label: "Generating"

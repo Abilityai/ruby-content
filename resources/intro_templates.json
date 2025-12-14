@@ -1,0 +1,44 @@
+{
+  "default_template": "grow_blur",
+  "templates_directory": "/home/developer/shared-in/intro_templates",
+  "templates": {
+    "grow_blur": {
+      "filename": "intro_text_v3b_grow_blur.mp4",
+      "duration": 2,
+      "description": "Growing circles with blur - dynamic, expanding energy",
+      "recommended": true
+    },
+    "radiate_blur": {
+      "filename": "intro_text_v2b_radiate_blur.mp4",
+      "duration": 2,
+      "description": "Radiating light with blur - elegant, illuminating"
+    },
+    "grow": {
+      "filename": "intro_text_v3_grow.mp4",
+      "duration": 3,
+      "description": "Expanding blobs (sharper) - clean, modern, tech-forward"
+    },
+    "radiate": {
+      "filename": "intro_text_v2_radiate.mp4",
+      "duration": 3,
+      "description": "Radiating light (sharper) - contemplative, expansive"
+    },
+    "smoke_waves": {
+      "filename": "intro_text_v10_smoke_waves.mp4",
+      "duration": 2,
+      "description": "Horizontal smoke waves - sophisticated, dreamy, high-end"
+    },
+    "curves": {
+      "filename": "intro_text_v11_curves.mp4",
+      "duration": 2,
+      "description": "Flowing gradient curves - broadcast quality, professional"
+    },
+    "silk": {
+      "filename": "intro_text_v12_silk.mp4",
+      "duration": 2,
+      "description": "Abstract silk shapes - luxurious, artistic, premium"
+    }
+  },
+  "usage_notes": "Mount intro templates at /home/developer/shared-in/intro_templates",
+  "last_updated": "2025-12-13"
+}
