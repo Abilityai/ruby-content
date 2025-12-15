@@ -15,9 +15,11 @@ resources:
   cpu: "2"
   memory: "4g"
 
-# Shared folder configuration - consumes from orchestrator
+# Shared folder configuration - full mesh (all expose and consume)
+# Each agent writes to /home/developer/shared-out/
+# Each agent reads from /home/developer/shared-in/{agent-name}/
 shared_folders:
-  expose: false
+  expose: true
   consume: true
 
 # Sub-agents
@@ -61,26 +63,40 @@ capabilities:
 
 # Credentials schema
 credentials:
-  mcp_servers:
-    heygen:
-      env_vars:
-        - HEYGEN_API_KEY
-    cloudinary-asset-mgmt:
-      env_vars:
-        - CLOUDINARY_API_KEY
-        - CLOUDINARY_API_SECRET
-        - CLOUDINARY_CLOUD_NAME
-    aistudio:
-      env_vars:
-        - GEMINI_API_KEY
-    video-audio-mcp:
-      env_vars: []
-
-  env_file:
-    - CREATOMATE_API_KEY
-    - GOFILE_API_TOKEN
-    - VEO3_PROJECT_ID
-    - VEO3_LOCATION
+  required:
+    # HeyGen MCP
+    - name: HEYGEN_API_KEY
+      description: HeyGen API key for avatar video generation
+      service: heygen
+    # Cloudinary MCP
+    - name: CLOUDINARY_API_KEY
+      description: Cloudinary API key
+      service: cloudinary
+    - name: CLOUDINARY_API_SECRET
+      description: Cloudinary API secret
+      service: cloudinary
+    - name: CLOUDINARY_CLOUD_NAME
+      description: Cloudinary cloud name
+      service: cloudinary
+    # AI Studio (Gemini) MCP
+    - name: GEMINI_API_KEY
+      description: Google Gemini API key
+      service: aistudio
+    # Creatomate video conversion
+    - name: CREATOMATE_API_KEY
+      description: Creatomate API key for video processing
+      service: creatomate
+    # GoFile media hosting
+    - name: GOFILE_API_TOKEN
+      description: GoFile API token for media uploads
+      service: gofile
+    # Google Veo3 video generation
+    - name: VEO3_PROJECT_ID
+      description: Google Cloud project ID for Veo3
+      service: veo3
+    - name: VEO3_LOCATION
+      description: Google Cloud location for Veo3
+      service: veo3
 
 # Custom metrics
 metrics:
