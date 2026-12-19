@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "heygen": {
-      "command": "npx",
-      "args": ["-y", "@anthropics/heygen-mcp"],
+      "command": "uvx",
+      "args": ["heygen-mcp@0.0.3"],
       "env": {
         "HEYGEN_API_KEY": "${HEYGEN_API_KEY}"
       }
@@ -12,7 +12,7 @@
       "args": [
         "-y",
         "--package",
-        "@cloudinary/asset-management",
+        "@cloudinary/asset-management@0.5.9",
         "--",
         "mcp",
         "start",
@@ -26,14 +26,10 @@
     },
     "aistudio": {
       "command": "npx",
-      "args": ["-y", "@anthropics/aistudio-mcp"],
+      "args": ["-y", "aistudio-mcp-server@0.5.2"],
       "env": {
         "GEMINI_API_KEY": "${GEMINI_API_KEY}"
       }
-    },
-    "video-audio-mcp": {
-      "command": "npx",
-      "args": ["-y", "video-audio-mcp"]
     }
   }
 }

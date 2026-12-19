@@ -50,8 +50,6 @@ mcp_servers:
     description: "Media asset management and transformations"
   - name: aistudio
     description: "Gemini AI capabilities for thumbnails and content"
-  - name: video-audio-mcp
-    description: "Video and audio processing utilities"
 
 # Capabilities
 capabilities:
