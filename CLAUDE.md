@@ -203,7 +203,6 @@ HeyGen + Creatomate pipeline:
 - **heygen**: Generate AI avatar videos
 - **cloudinary-asset-mgmt**: Upload and transform media
 - **aistudio**: Gemini for thumbnails, content analysis
-- **video-audio-mcp**: Video/audio processing
 
 ## Style Guidelines
 
